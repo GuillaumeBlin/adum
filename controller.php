@@ -141,6 +141,7 @@ class Controller extends BlockController
 
     private function display_annu($defense)
     {
+        if(strcmp($defense["affichage_web"], "OUI") == 0) {
         $year = (int)$defense["niveau_Etud"][0];
         switch ($year) {
             case 1:
@@ -197,6 +198,7 @@ class Controller extends BlockController
         }
 
         echo "</li>";
+        }
     }
 
     private function display_proposition($prop)
@@ -805,7 +807,8 @@ class Controller extends BlockController
                 "these_specialite",
                 "these_specialite_en",
                 "these_titre",
-                "these_titre_anglais"
+                "these_titre_anglais",
+                "affichage_web"                          
             ]);
         }
 
